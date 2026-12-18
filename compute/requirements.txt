@@ -1,0 +1,4 @@
+# Additional local settlement demo dependencies (Python 3.12).
+web3==7.16.0
+eth-account==0.14.0
+requests==2.34.2

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>CR Compute · Cryrency</title>
+    <link rel="icon" href="assets/cr-logo.svg" />
+    <link rel="stylesheet" href="assets/compute.css" />
+    <script src="assets/compute.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <div class="brand">
+          <img width="35" height="38" src="assets/cr-logo.svg" alt="" />Cryrency
+        </div>
+        <nav aria-label="Workspace">
+          <a id="miner" href="./" hidden>CR MINER</a><a class="active" href="#studio">CR Compute</a
+          ><a href="#receipts">Receipts</a>
+        </nav>
+        <span class="tag"><i></i>Local demo</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="studio" aria-labelledby="title">
+        <div class="heading">
+          <div>
+            <p class="eyebrow">CR COMPUTE</p>
+            <h1 id="title">Image processing</h1>
+          </div>
+          <span class="privacy">Your image stays on this device</span>
+        </div>
+        <div class="workspace">
+          <div class="panel images">
+            <div class="row">
+              <h2>Job preview</h2>
+              <span id="dimensions"></span>
+            </div>
+            <div class="pair">
+              <figure>
+                <canvas id="source" aria-label="Grayscale input"></canvas>
+                <figcaption><b>Input</b><span id="origin">Sample</span></figcaption>
+              </figure>
+              <figure>
+                <canvas id="output" aria-label="Processed image"></canvas>
+                <figcaption><b>Output</b><span id="method"></span></figcaption>
+              </figure>
+            </div>
+            <div class="row tools">
+              <input hidden type="file" id="file" accept="image/png,image/jpeg" />
+              <button id="load">Choose image</button
+              ><button class="quiet" id="reset">Reset sample</button>
+              <span>PNG or JPEG · up to 4 MB</span>
+            </div>
+            <p class="error" id="image-error" role="alert"></p>
+          </div>
+          <section class="panel settings" aria-labelledby="task-title">
+            <h2 id="task-title">Prepare a job</h2>
+            <label for="algorithm">Operation</label>
+            <select id="algorithm">
+              <option value="sobel-gray-v1">Sobel edge detection</option>
+              <option value="invert-gray-v1">Invert grayscale</option>
+            </select>
+            <div class="row quote"><span>Local demo price</span><b>100 test CR</b></div>
+            <div class="split" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="allocation">
+              <span>Worker <b>90%</b></span
+              ><span>Verifiers <b>5%</b></span
+              ><span>Treasury <b>4%</b></span
+              ><span>Founder <b>1%</b></span>
+            </div>
+            <button id="download" class="primary">
+              Download job JSON <span aria-hidden="true">↓</span>
+            </button>
+            <details id="instructions">
+              <summary>Run the job on local Anvil</summary>
+              <p>
+                Move the JSON into the compute folder. With dependencies installed and contracts
+                built, run this command there. Choose an unused output name.
+              </p>
+              <code>python local_cycle.py --input cr-job.json --output result.pgm</code>
+              <p>Then refresh receipts or open the generated .local/last-cycle.json file below.</p>
+            </details>
+          </section>
+        </div>
+      </section>
+      <section id="receipts" aria-labelledby="receipts-title">
+        <div class="row receipts-head">
+          <h2 id="receipts-title">Settlement receipts</h2>
+          <input type="file" hidden id="receipt-file" accept=".json" />
+          <button class="quiet" id="refresh" hidden>Refresh</button
+          ><button id="open">Open receipt</button>
+        </div>
+        <div class="panel history">
+          <p id="summary" role="status">
+            Open a local receipt to see worker payouts and settlement details.
+          </p>
+          <div id="records"></div>
+        </div>
+      </section>
+      <footer>
+        Test CR has no monetary value. Previews run in your browser. Downloading a job sends no
+        transactions.
+      </footer>
+    </main>
+  </body>
+</html>

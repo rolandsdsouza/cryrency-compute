@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CR MINER · Cryrency</title>
+    <link rel="icon" type="image/svg+xml" href="assets/cr-logo.svg" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="stylesheet" href="assets/miner.css" />
+    <script defer src="assets/miner.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img class="brand-logo" alt="Cryrency CR" src="assets/cr-logo.svg" />
+        <div>Cryrency<small>Proof of work</small></div>
+      </div>
+      <nav id="nav" aria-label="Workspace"></nav>
+      <small>Local demo · v0.4</small>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="globe" aria-hidden="true">
+          <canvas id="earth" width="400" height="400"></canvas>
+        </div>
+        <div>
+          <h1 id="title">Mining dashboard</h1>
+          <p>Local SHA-256 mining and hardware activity</p>
+        </div>
+        <div class="status">
+          <span id="state" class="amber">CONNECTING</span><span id="peerCount">— peers</span
+          ><small>Local node</small>
+        </div>
+      </section>
+      <div id="overview" class="page">
+        <div class="grid" id="liveMetrics">
+          <div class="panel">Waiting for telemetry…</div>
+        </div>
+        <div class="two">
+          <div class="panel">
+            <h3>Hash rate <small>· Last 120 s / H/s</small></h3>
+            <canvas id="rate" class="chart"></canvas>
+          </div>
+          <div class="panel" id="mining">
+            <h3>Mining controls</h3>
+            <div class="mining-top">
+              <div class="gauge" id="gauge">
+                <div class="gauge-inner">
+                  <strong id="gaugeValue">—</strong><small>System CPU</small>
+                </div>
+              </div>
+              <div class="stats">
+                <div class="stat"><span>Hash rate</span><b id="mineRate">—</b></div>
+                <div class="stat"><span>Blocks mined</span><b id="mineBlocks">—</b></div>
+                <div class="stat"><span>Demo rewards</span><b id="mineReward">—</b></div>
+              </div>
+            </div>
+            <div class="controls">
+              <label
+                >CPU workers<select id="workers">
+                  <option>1</option>
+                  <option selected>2</option>
+                  <option>4</option>
+                  <option>6</option>
+                  <option>8</option>
+                </select></label
+              ><label
+                >Duty per worker<select id="duty">
+                  <option value=".1">10% · Eco</option>
+                  <option value=".35" selected>35% · Normal</option>
+                  <option value=".6">60% · Performance</option>
+                  <option value=".75">75% · Maximum</option>
+                </select></label
+              ><button id="start" class="start" disabled>Start mining</button
+              ><button id="stop" disabled>Stop mining</button>
+            </div>
+            <p id="controlmsg" role="status"></p>
+            <small>Opt-in mining. Monitor device temperature externally.</small>
+          </div>
+        </div>
+        <div class="three">
+          <div class="panel">
+            <h3>Proof of work</h3>
+            <div id="proof"></div>
+          </div>
+          <div class="panel">
+            <h3>CPU core activity</h3>
+            <div id="cores"></div>
+            <div class="hardware">
+              <div>
+                <small>CPU temperature</small><strong id="temp">—</strong
+                ><small id="tempSource">Sensor unavailable</small>
+              </div>
+              <div>
+                <small>Memory usage</small><strong id="ramValue">—</strong>
+                <div class="mini-track"><i id="ramBar"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>CR Compute</h3>
+            <p>
+              Try edge detection or invert a grayscale image. Check worker payments from a local
+              Anvil run.
+            </p>
+            <a href="compute.html">Open image processing →</a>
+          </div>
+        </div>
+        <div class="two">
+          <div class="panel">
+            <h3 id="telemetry" tabindex="-1">System telemetry</h3>
+            <canvas id="cpu" class="chart"></canvas>
+            <div class="legend">
+              <span><b>●</b> CPU</span><span><b>●</b> Memory</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Recent events</h3>
+            <pre id="recentEvents"></pre>
+          </div>
+        </div>
+        <div class="panel table-wrap" id="recent">
+          <h3>Recent blocks</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Height</th>
+                <th>Hash</th>
+                <th>Reward</th>
+              </tr>
+            </thead>
+            <tbody id="recentRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="explorer" class="page hidden panel table-wrap">
+        <h3>Local blocks</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Height</th>
+              <th>Hash</th>
+              <th>Nonce</th>
+              <th>Reward</th>
+            </tr>
+          </thead>
+          <tbody id="blocks"></tbody>
+        </table>
+      </div>
+      <div id="wallet" class="page hidden panel">
+        <h3>CR Wallet · Demo reward account</h3>
+        <img class="coin-mark" alt="CR coin" src="assets/cr-logo.svg" />
+        <div class="value" id="balance">—</div>
+        <p>CR-DEMO-MINER-001</p>
+        <p>
+          This balance tracks local mining rewards. It cannot be transferred or used to fund CR
+          Compute jobs.
+        </p>
+      </div>
+      <section id="network" class="page hidden panel">
+        <h3>Local proof-of-work node</h3>
+        <p>
+          This node stores its own chain on this computer. It runs without external peers or a
+          mining pool.
+        </p>
+        <div class="stat">
+          <span>Chain validation</span><b id="nodeStatus">Waiting for status</b>
+        </div>
+        <div class="stat"><span>Latest block</span><b id="nodeHeight">—</b></div>
+        <div class="stat"><span>Connected peers</span><b id="nodePeers">—</b></div>
+        <div class="stat"><span>Local storage</span><code>devnet-v04.json</code></div>
+        <p>The payment experiment uses a separate, temporary Anvil chain.</p>
+        <a href="compute.html#receipts">View settlement receipts →</a>
+      </section>
+      <div id="logs" class="page hidden panel">
+        <h3>Engine Events</h3>
+        <pre id="events"></pre>
+      </div>
+      <footer>
+        <span>Cryrency v0.4 · Experimental devnet</span><span id="chainStatus">Connecting</span
+        ><span>Demo rewards have no monetary value</span>
+      </footer>
+    </main>
+  </body>
+</html>
