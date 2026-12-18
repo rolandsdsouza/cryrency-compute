@@ -1,0 +1,39 @@
+venv/
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+*.pyc
+.DS_Store
+
+# Local blockchain data
+devnet-v04.json
+cryrency_chain.json
+*.db
+
+# Credentials and wallets
+.env
+.env.*
+wallet.json
+wallets/
+*.key
+*.pem
+secrets/
+
+# Logs
+*.log
+logs/
+
+# Foundry dependencies, build products, traces and local settlement reports
+compute/lib/
+compute/out/
+compute/cache/
+compute/broadcast/
+compute/.local/
+*.keystore
+
+# Exported personal jobs, image results and offline website builds
+cr-job*.json
+last-cycle*.json
+*.pgm
+/dist/
